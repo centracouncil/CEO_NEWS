@@ -46,7 +46,6 @@
 				overflow-x: hidden;
 			}
 
-			/* --- 1. RESPONSIVE NAVIGATION --- */
 			header {
 				border-bottom: 3px solid #000;
 				position: sticky;
@@ -88,7 +87,6 @@
 				color: var(--accent);
 			}
 
-			/* Hamburger & Mobile Menu */
 			.hamburger {
 				display: none;
 				font-size: 24px;
@@ -130,7 +128,6 @@
 				padding-bottom: 10px;
 			}
 
-			/* --- 2. TICKER --- */
 			.ticker-bar {
 				background: #000;
 				color: #fff;
@@ -156,7 +153,6 @@
 				}
 			}
 
-			/* --- 3. GRID SYSTEM --- */
 			.container {
 				max-width: 1440px;
 				margin: 0 auto;
@@ -189,7 +185,6 @@
 				margin-bottom: 40px;
 			}
 
-			/* News Cards */
 			.card {
 				cursor: pointer;
 				transition: all 0.3s;
@@ -218,7 +213,6 @@
 				transform: translateY(-5px);
 			}
 
-			/* Bento Grid: Big Card */
 			.big-card {
 				grid-column: span 2;
 				grid-row: span 2;
@@ -239,7 +233,6 @@
 				overflow: hidden;
 			}
 
-			/* --- 4. FULL BANNER --- */
 			.full-banner {
 				height: 70vh;
 				background: #000;
@@ -291,7 +284,6 @@
 				color: #fff;
 			}
 
-			/* --- 5. FOOTER --- */
 			footer {
 				background: #000;
 				color: #fff;
@@ -325,7 +317,6 @@
 				padding-left: 5px;
 			}
 
-			/* --- 6. UTILITIES --- */
 			.subscribe-btn {
 				background: #000;
 				color: #fff;
@@ -556,7 +547,6 @@
 				Company: ["About", "Contact", "Careers", "Legal"],
 			};
 
-			// --- News Engine Functions ---
 			const generateTicker = () => {
 				const stocks = [
 					"TSLA",
@@ -611,7 +601,6 @@
                 </div>
             </section>`;
 
-			// --- Interaction Logic ---
 			const toggleMenu = () =>
 				document.getElementById("mobile-menu").classList.toggle("active");
 
@@ -620,7 +609,6 @@
 				document.getElementById(id).scrollIntoView({ behavior: "smooth" });
 			};
 
-			// --- Init ---
 			document.addEventListener("DOMContentLoaded", () => {
 				let pageHTML = renderSection("Top Stories", 5, true);
 				pageHTML += renderBanner("The Great Energy Transition");
@@ -644,7 +632,7 @@
 
 				generateTicker();
 
-				// GSAP Reveal
+				// ################################################################################################
 				gsap.registerPlugin(ScrollTrigger);
 				gsap.utils.toArray(".reveal").forEach((el) => {
 					gsap.from(el, {
@@ -655,7 +643,6 @@
 					});
 				});
 
-				// Smooth Scroll Desktop
 				document.querySelectorAll(".nav-links span").forEach((span) => {
 					span.onclick = () =>
 						document
@@ -663,7 +650,6 @@
 							.scrollIntoView({ behavior: "smooth" });
 				});
 
-				// Back to Top
 				const btt = document.getElementById("back-to-top");
 				window.onscroll = () => {
 					btt.style.display = window.scrollY > 500 ? "block" : "none";
