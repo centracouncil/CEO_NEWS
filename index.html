@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>CEO NEWS | The Global Authority</title>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600;900&family=Oswald:wght@700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+		/>
+
+		<style>
+			:root {
+				--bg: #ffffff;
+				--text: #000000;
+				--accent: #d32f2f;
+				--gray: #f5f5f5;
+				--border: #e8e8e8;
+				--container-padding: 40px;
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				font-family: "Inter", sans-serif;
+				background: var(--bg);
+				color: var(--text);
+				line-height: 1.5;
+				overflow-x: hidden;
+			}
+
+			/* --- 1. RESPONSIVE NAVIGATION --- */
+			header {
+				border-bottom: 3px solid #000;
+				position: sticky;
+				top: 0;
+				background: #fff;
+				z-index: 2000;
+			}
+			.nav-main {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 15px var(--container-padding);
+				max-width: 1440px;
+				margin: 0 auto;
+			}
+			.logo {
+				font-family: "DM Serif Display", serif;
+				font-size: 32px;
+				letter-spacing: -2px;
+				cursor: pointer;
+			}
+			.nav-desktop {
+				display: flex;
+				align-items: center;
+				gap: 30px;
+			}
+			.nav-links {
+				display: flex;
+				gap: 25px;
+				font-weight: 800;
+				font-size: 12px;
+				text-transform: uppercase;
+			}
+			.nav-links span {
+				cursor: pointer;
+				transition: color 0.3s;
+			}
+			.nav-links span:hover {
+				color: var(--accent);
+			}
+
+			/* Hamburger & Mobile Menu */
+			.hamburger {
+				display: none;
+				font-size: 24px;
+				cursor: pointer;
+			}
+
+			.mobile-menu {
+				position: fixed;
+				top: 0;
+				right: -100%;
+				width: 100%;
+				height: 100vh;
+				background: #fff;
+				z-index: 3000;
+				display: flex;
+				flex-direction: column;
+				padding: 40px;
+				transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
+			}
+			.mobile-menu.active {
+				right: 0;
+			}
+			.close-menu {
+				align-self: flex-end;
+				font-size: 28px;
+				margin-bottom: 40px;
+				cursor: pointer;
+			}
+			.mobile-nav-links {
+				display: flex;
+				flex-direction: column;
+				gap: 25px;
+			}
+			.mobile-nav-links span {
+				font-size: 24px;
+				font-weight: 900;
+				text-transform: uppercase;
+				border-bottom: 1px solid #eee;
+				padding-bottom: 10px;
+			}
+
+			/* --- 2. TICKER --- */
+			.ticker-bar {
+				background: #000;
+				color: #fff;
+				padding: 12px 0;
+				overflow: hidden;
+				white-space: nowrap;
+				font-family: "Oswald";
+				font-size: 13px;
+			}
+			.ticker-move {
+				display: inline-block;
+				animation: tickerScroll 40s linear infinite;
+			}
+			.ticker-move:hover {
+				animation-play-state: paused;
+			}
+			@keyframes tickerScroll {
+				0% {
+					transform: translateX(0);
+				}
+				100% {
+					transform: translateX(-50%);
+				}
+			}
+
+			/* --- 3. GRID SYSTEM --- */
+			.container {
+				max-width: 1440px;
+				margin: 0 auto;
+				padding: 0 var(--container-padding);
+			}
+			.section-header {
+				border-top: 2px solid #000;
+				padding: 20px 0;
+				margin-top: 60px;
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-end;
+			}
+			.section-header h2 {
+				font-family: "DM Serif Display";
+				font-size: 42px;
+				line-height: 1;
+			}
+			.section-header span {
+				font-weight: 800;
+				font-size: 12px;
+				text-transform: uppercase;
+				cursor: pointer;
+			}
+
+			.news-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 30px;
+				margin-bottom: 40px;
+			}
+
+			/* News Cards */
+			.card {
+				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.card img {
+				width: 100%;
+				height: 220px;
+				object-fit: cover;
+				border-radius: 4px;
+				margin-bottom: 15px;
+			}
+			.card .tag {
+				color: var(--accent);
+				font-weight: 900;
+				font-size: 11px;
+				text-transform: uppercase;
+				margin-bottom: 8px;
+				display: block;
+			}
+			.card h3 {
+				font-family: "DM Serif Display";
+				font-size: 20px;
+				line-height: 1.2;
+			}
+			.card:hover {
+				transform: translateY(-5px);
+			}
+
+			/* Bento Grid: Big Card */
+			.big-card {
+				grid-column: span 2;
+				grid-row: span 2;
+			}
+			.big-card img {
+				height: 500px;
+			}
+			.big-card h3 {
+				font-size: 38px;
+			}
+			.big-card p {
+				margin-top: 15px;
+				font-size: 16px;
+				color: #555;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+			}
+
+			/* --- 4. FULL BANNER --- */
+			.full-banner {
+				height: 70vh;
+				background: #000;
+				position: relative;
+				display: flex;
+				align-items: center;
+				overflow: hidden;
+				margin-top: 60px;
+				color: #fff;
+			}
+			.full-banner img {
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				opacity: 0.5;
+			}
+			.banner-content {
+				position: relative;
+				z-index: 10;
+				padding: 0 10%;
+				max-width: 900px;
+			}
+			.banner-content .tag {
+				background: var(--accent);
+				padding: 5px 10px;
+				font-size: 12px;
+				font-weight: 900;
+				margin-bottom: 20px;
+				display: inline-block;
+			}
+			.banner-content h1 {
+				font-family: "DM Serif Display";
+				font-size: 64px;
+				line-height: 1;
+				margin-bottom: 30px;
+			}
+			.banner-content button {
+				background: #fff;
+				color: #000;
+				padding: 15px 35px;
+				border: none;
+				font-weight: 900;
+				cursor: pointer;
+				transition: 0.3s;
+			}
+			.banner-content button:hover {
+				background: var(--accent);
+				color: #fff;
+			}
+
+			/* --- 5. FOOTER --- */
+			footer {
+				background: #000;
+				color: #fff;
+				padding: 80px var(--container-padding);
+				margin-top: 100px;
+			}
+			.footer-grid {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				gap: 40px;
+				max-width: 1440px;
+				margin: 0 auto;
+			}
+			.footer-col h4 {
+				font-family: "Oswald";
+				margin-bottom: 25px;
+				color: #888;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+			.footer-col a {
+				color: #ccc;
+				text-decoration: none;
+				display: block;
+				margin-bottom: 12px;
+				font-size: 14px;
+				transition: 0.3s;
+			}
+			.footer-col a:hover {
+				color: #fff;
+				padding-left: 5px;
+			}
+
+			/* --- 6. UTILITIES --- */
+			.subscribe-btn {
+				background: #000;
+				color: #fff;
+				padding: 12px 25px;
+				border: none;
+				font-weight: 900;
+				cursor: pointer;
+				transition: 0.3s;
+				font-size: 12px;
+			}
+			.subscribe-btn:hover {
+				background: var(--accent);
+			}
+			#back-to-top {
+				position: fixed;
+				bottom: 30px;
+				right: 30px;
+				background: var(--accent);
+				color: #fff;
+				width: 45px;
+				height: 45px;
+				border-radius: 50%;
+				border: none;
+				cursor: pointer;
+				display: none;
+				z-index: 1000;
+			}
+
+			/* --- 7. MEDIA QUERIES --- */
+			@media (max-width: 1200px) {
+				:root {
+					--container-padding: 30px;
+				}
+				.news-grid {
+					grid-template-columns: repeat(3, 1fr);
+				}
+				.big-card {
+					grid-column: span 3;
+				}
+				.banner-content h1 {
+					font-size: 52px;
+				}
+				.footer-grid {
+					grid-template-columns: repeat(3, 1fr);
+				}
+			}
+
+			@media (max-width: 992px) {
+				.nav-desktop {
+					display: none;
+				}
+				.hamburger {
+					display: block;
+				}
+				.news-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+				.big-card {
+					grid-column: span 2;
+				}
+				.section-header h2 {
+					font-size: 36px;
+				}
+				.banner-content h1 {
+					font-size: 42px;
+				}
+				.full-banner {
+					height: 50vh;
+				}
+			}
+
+			@media (max-width: 600px) {
+				:root {
+					--container-padding: 20px;
+				}
+				.logo {
+					font-size: 28px;
+				}
+				.news-grid {
+					grid-template-columns: 1fr;
+				}
+				.big-card {
+					grid-column: span 1;
+				}
+				.big-card img {
+					height: 300px;
+				}
+				.big-card h3 {
+					font-size: 28px;
+				}
+				.section-header h2 {
+					font-size: 28px;
+				}
+				.banner-content h1 {
+					font-size: 32px;
+				}
+				.footer-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+				.full-banner {
+					height: 60vh;
+				}
+				.banner-content {
+					padding: 0 5%;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="nav-main">
+				<div class="logo" onclick="window.scrollTo(0, 0)">CEO NEWS.</div>
+
+				<div class="nav-desktop">
+					<nav class="nav-links">
+						<span data-target="markets">Markets</span>
+						<span data-target="technology">Technology</span>
+						<span data-target="sustainability">Sustainability</span>
+						<span data-target="leadership">Leadership</span>
+						<span data-target="global-policy">Politics</span>
+					</nav>
+					<button class="subscribe-btn" onclick="alert('Join the elite.')">
+						SUBSCRIBE
+					</button>
+				</div>
+
+				<i class="fas fa-bars hamburger" onclick="toggleMenu()"></i>
+			</div>
+
+			<div class="mobile-menu" id="mobile-menu">
+				<i class="fas fa-times close-menu" onclick="toggleMenu()"></i>
+				<div class="mobile-nav-links">
+					<span onclick="mobileScroll('markets')">Markets</span>
+					<span onclick="mobileScroll('technology')">Technology</span>
+					<span onclick="mobileScroll('sustainability')">Sustainability</span>
+					<span onclick="mobileScroll('leadership')">Leadership</span>
+					<span onclick="mobileScroll('global-policy')">Politics</span>
+					<button class="subscribe-btn" style="width: 100%; margin-top: 20px">
+						SUBSCRIBE NOW
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div class="ticker-bar">
+			<div class="ticker-move" id="market-ticker"></div>
+		</div>
+
+		<main id="app"></main>
+
+		<footer>
+			<div class="footer-grid" id="footer-links"></div>
+		</footer>
+
+		<button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+		<script>
+			const articleData = {
+				"Top Stories": {
+					titles: [
+						"The 2026 Global Economic Pivot",
+						"AI Ethics: The New Corporate Frontier",
+						"Quantum Computing in Logistics",
+						"The Rise of Regenerative Capitalism",
+					],
+					descs: [
+						"Top-tier executives are restructuring supply chains to adapt to a new era of decentralized finance and AI-driven automation.",
+						"Major corporations are establishing AI oversight boards to mitigate algorithmic bias and ensure data privacy compliance.",
+						"Quantum logistics is cutting delivery times by 40% for major e-commerce players like Amazon and Alibaba.",
+						"A new wave of investment is focusing on companies that give back to the environment more than they take.",
+					],
+				},
+				Markets: {
+					titles: [
+						"Nasdaq Hits Record High",
+						"Oil Volatility Index Spikes",
+						"Crypto Regulation Update",
+						"Asian Markets Rally",
+					],
+				},
+				Technology: {
+					titles: [
+						"Gemini 3.0 Real-World Tests",
+						"Tesla's Next-Gen Battery",
+						"SpaceX Starship Commercial Flight",
+						"The Metaverse Reborn",
+					],
+				},
+				Sustainability: {
+					titles: [
+						"Carbon Capture Breakthrough",
+						"Solar Efficiency Record",
+						"The Green Hydrogen Race",
+						"Circular Economy Trends",
+					],
+				},
+				Leadership: {
+					titles: [
+						"CEO Wellness Strategies",
+						"The Hybrid Office Verdict",
+						"Women in Tech Leadership",
+						"Strategic Boardroom Shifts",
+					],
+				},
+				"Global Policy": {
+					titles: [
+						"Digital Tax Framework",
+						"Green Tech Trade Pact",
+						"EU AI Act Enforcement",
+						"Cross-Border Data Flows",
+					],
+				},
+				Lifestyle: {
+					titles: [
+						"The 2026 Yacht Show",
+						"Private Jet Innovations",
+						"Alpine Real Estate Boom",
+						"The Future of Fine Dining",
+					],
+				},
+			};
+
+			const footerData = {
+				Markets: ["Stocks", "Forex", "Crypto", "Bonds"],
+				Tech: ["AI", "Robotics", "Cloud", "SaaS"],
+				Business: ["Leadership", "M&A", "Startups", "IPO"],
+				Lifestyle: ["Travel", "Real Estate", "Luxury", "Dining"],
+				Company: ["About", "Contact", "Careers", "Legal"],
+			};
+
+			// --- News Engine Functions ---
+			const generateTicker = () => {
+				const stocks = [
+					"TSLA",
+					"AAPL",
+					"GOOGL",
+					"AMZN",
+					"BTC",
+					"NVDA",
+					"BRK.B",
+					"MSFT",
+				];
+				let html = "";
+				for (let i = 0; i < 40; i++) {
+					const s = stocks[Math.floor(Math.random() * stocks.length)];
+					const val = (Math.random() * 1200 + 100).toFixed(2);
+					const color = Math.random() > 0.5 ? "#00ff00" : "#ff4444";
+					html += `<span style="margin-right:50px;">${s} $${val} <span style="color:${color}">${Math.random() > 0.5 ? "+" : "-"}${(Math.random() * 5).toFixed(2)}%</span></span>`;
+				}
+				document.getElementById("market-ticker").innerHTML = html + html;
+			};
+
+			const renderSection = (title, count, isBento = false) => {
+				const id = title.toLowerCase().replace(/\s+/g, "-");
+				const data = articleData[title] || articleData["Top Stories"];
+
+				let html = `<section class="container" id="${id}"><div class="section-header"><h2>${title}</h2><span>View All <i class="ri-arrow-right-line"></i></span></div><div class="news-grid">`;
+
+				for (let i = 0; i < count; i++) {
+					const isBig = isBento && i === 0;
+					const tIdx = Math.floor(Math.random() * data.titles.length);
+					const imgId = Math.floor(Math.random() * 1000);
+
+					html += `
+                    <div class="card ${isBig ? "big-card" : ""} reveal">
+                        <img src="https://picsum.photos/seed/${imgId}/800/600" alt="News">
+                        <span class="tag">${title}</span>
+                        <h3>${data.titles[tIdx]}</h3>
+                        ${isBig ? `<p>${data.descs ? data.descs[0] : ""}</p>` : ""}
+                    </div>`;
+				}
+				html += `</div></section>`;
+				return html;
+			};
+
+			const renderBanner = (title) => `
+            <section class="full-banner reveal">
+                <img src="https://picsum.photos/seed/${Math.floor(Math.random() * 500)}/1920/1080" alt="Banner">
+                <div class="banner-content">
+                    <span class="tag">GLOBAL FEATURE</span>
+                    <h1>${title}</h1>
+                    <button>EXPLORE REPORT</button>
+                </div>
+            </section>`;
+
+			// --- Interaction Logic ---
+			const toggleMenu = () =>
+				document.getElementById("mobile-menu").classList.toggle("active");
+
+			const mobileScroll = (id) => {
+				toggleMenu();
+				document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+			};
+
+			// --- Init ---
+			document.addEventListener("DOMContentLoaded", () => {
+				let pageHTML = renderSection("Top Stories", 5, true);
+				pageHTML += renderBanner("The Great Energy Transition");
+				pageHTML += renderSection("Markets", 4);
+				pageHTML += renderSection("Technology", 4);
+				pageHTML += renderBanner("2026 Billionaire List: New Titans Emerge");
+				pageHTML += renderSection("Sustainability", 8);
+				pageHTML += renderSection("Leadership", 4);
+				pageHTML += renderSection("Global Policy", 4);
+				pageHTML += renderSection("Lifestyle", 12);
+
+				document.getElementById("app").innerHTML = pageHTML;
+
+				// Footer
+				const fLinks = document.getElementById("footer-links");
+				Object.keys(footerData).forEach((cat) => {
+					let html = `<div class="footer-col"><h4>${cat}</h4>`;
+					footerData[cat].forEach((link) => (html += `<a href="#">${link}</a>`));
+					fLinks.innerHTML += html + `</div>`;
+				});
+
+				generateTicker();
+
+				// GSAP Reveal
+				gsap.registerPlugin(ScrollTrigger);
+				gsap.utils.toArray(".reveal").forEach((el) => {
+					gsap.from(el, {
+						y: 30,
+						opacity: 0,
+						duration: 0.8,
+						scrollTrigger: { trigger: el, start: "top 92%" },
+					});
+				});
+
+				// Smooth Scroll Desktop
+				document.querySelectorAll(".nav-links span").forEach((span) => {
+					span.onclick = () =>
+						document
+							.getElementById(span.dataset.target)
+							.scrollIntoView({ behavior: "smooth" });
+				});
+
+				// Back to Top
+				const btt = document.getElementById("back-to-top");
+				window.onscroll = () => {
+					btt.style.display = window.scrollY > 500 ? "block" : "none";
+				};
+				btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+			});
+		</script>
+	</body>
+</html>
